@@ -18,16 +18,12 @@ export const SearchHero = ({ onSearch, loading, error }) => {
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
         className="text-center w-full"
       >
-        <span className="text-[10px] uppercase font-black tracking-[0.4em] text-editorial-muted mb-6 block">
-          Beta 1.0 — Technical Intelligence
-        </span>
-        
-        <h1 className="heading-hero text-editorial-black mb-12 lowercase">
+        <h1 className="heading-hero text-editorial-black mb-8 lowercase">
           repo<br />
           <span className="text-black/20">analyzer</span>
         </h1>
         
-        <p className="text-xl md:text-2xl text-editorial-gray max-w-2xl mx-auto mb-12 font-medium tracking-tightest leading-snug px-6">
+        <p className="text-xl md:text-2xl text-editorial-gray max-w-2xl mx-auto mb-8 font-medium tracking-tightest leading-snug px-6">
           Analizador técnico de perfiles GitHub y GitLab en segundos.
         </p>
         
