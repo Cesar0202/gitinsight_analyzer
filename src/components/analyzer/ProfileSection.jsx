@@ -38,7 +38,7 @@ export const ProfileSection = ({ userData, stats, platform }) => {
           <span className="text-2xl font-bold opacity-30 tracking-tight">/100</span>
         </div>
         <div className="text-[11px] font-bold opacity-40 uppercase tracking-widest">
-          Rango: {stats.activityScore > 80 ? 'Maestro' : 'Senior'}
+          Rango: {stats.activityScore > 80 ? 'Maestro' : stats.activityScore > 60 ? 'Senior' : stats.activityScore > 30 ? 'Mid-Level' : 'Junior'}
         </div>
       </div>
 
