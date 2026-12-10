@@ -1,7 +1,7 @@
 import React from 'react';
 import { 
   ResponsiveContainer, RadarChart, PolarGrid, 
-  PolarAngleAxis, Radar 
+  PolarAngleAxis, Radar, Tooltip 
 } from 'recharts';
 import { ExternalLink, Layers } from 'lucide-react';
 
@@ -25,11 +25,15 @@ export const MetricsSection = ({ stats, repos }) => {
               <PolarGrid stroke="#f1f5f9" />
               <PolarAngleAxis dataKey="subject" tick={{ fill: '#000000', fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em' }} />
               <Radar
-                name="Habilidades"
+                name="Puntaje"
                 dataKey="A"
                 stroke="#000000"
                 fill="#000000"
                 fillOpacity={0.05}
+              />
+              <Tooltip
+                formatter={(value) => [`${Math.round(value)}/100`, 'Nivel']}
+                contentStyle={{ borderRadius: '12px', border: '1px solid rgba(0,0,0,0.08)', fontSize: '12px', fontWeight: 700 }}
               />
             </RadarChart>
           </ResponsiveContainer>
@@ -43,14 +47,21 @@ export const MetricsSection = ({ stats, repos }) => {
           <Layers className="w-5 h-5 text-editorial-gray" />
         </div>
         <div className="flex flex-wrap gap-2 content-start">
-          {stats.langData.map((tech, index) => (
-            <div 
-              key={tech.name}
-              className={`flex-grow px-5 py-3 rounded-2xl border border-black/[0.02] flex items-center justify-center gap-2 transition-all hover:brightness-95 hover:scale-[1.02] ${COLORS[index % COLORS.length]}`}
-            >
-              <span className="text-[14px] font-black text-editorial-black tracking-tight text-center">{tech.name}</span>
-            </div>
-          ))}
+          {(() => {
+            const totalTech = stats.langData.reduce((acc, item) => acc + (item.value || 1), 0);
+            return stats.langData.map((tech, index) => {
+              const pct = Math.max(1, Math.round(((tech.value || 1) / totalTech) * 100));
+              return (
+                <div 
+                  key={tech.name}
+                  className={`flex-grow px-5 py-3 rounded-2xl border border-black/[0.02] flex items-center justify-center gap-2 transition-all hover:brightness-95 hover:scale-[1.02] ${COLORS[index % COLORS.length]}`}
+                >
+                  <span className="text-[14px] font-black text-editorial-black tracking-tight text-center">{tech.name}</span>
+                  <span className="text-[11px] font-bold text-editorial-gray/70">{pct}%</span>
+                </div>
+              );
+            });
+          })()}
           {stats.langData.length === 0 && (
             <p className="text-editorial-gray text-sm font-medium italic">No se detectó stack público.</p>
           )}

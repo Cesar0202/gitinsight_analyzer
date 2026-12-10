@@ -40,6 +40,9 @@ export const ProfileSection = ({ userData, stats, platform }) => {
         <div className="text-[11px] font-bold opacity-40 uppercase tracking-widest">
           Rango: {stats.activityScore > 80 ? 'Maestro' : stats.activityScore > 60 ? 'Senior' : stats.activityScore > 30 ? 'Mid-Level' : 'Junior'}
         </div>
+        <p className="text-[10px] text-white/40 leading-relaxed mt-3 max-w-[220px]">
+          Calculado según repositorios activos, estrellas ({stats.totalStars}), forks ({stats.totalForks}) y diversidad de stack.
+        </p>
       </div>
 
       {/* Sección de Síntesis Generada por IA */}
