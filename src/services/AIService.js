@@ -10,9 +10,10 @@ export const AIService = {
    * Generates technical insights using Llama 3
    */
   async getDeveloperInsights(userData, stats, repos) {
+    const isProd = import.meta.env.PROD;
     const apiKey = import.meta.env.VITE_GROQ_API_KEY;
     
-    if (!apiKey || apiKey.includes("tu_llave")) {
+    if (!isProd && (!apiKey || apiKey.includes("tu_llave"))) {
       console.warn("AI Insights: VITE_GROQ_API_KEY no configurada correctamente.");
       return null;
     }
@@ -32,12 +33,15 @@ export const AIService = {
     {"insights": ["frase 1", "frase 2", "frase 3", "frase 4", "frase 5", "frase 6"]}`;
 
     try {
-      const response = await fetch(GROQ_API_URL, {
+      const url = isProd ? "/api/ai" : GROQ_API_URL;
+      const headers = { "Content-Type": "application/json" };
+      if (!isProd && apiKey) {
+        headers["Authorization"] = `Bearer ${apiKey.trim()}`;
+      }
+
+      const response = await fetch(url, {
         method: "POST",
-        headers: {
-          "Authorization": `Bearer ${apiKey.trim()}`, // .trim() para evitar espacios accidentales
-          "Content-Type": "application/json"
-        },
+        headers,
         body: JSON.stringify({
           model: "llama-3.1-8b-instant",
           messages: [

@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from "axios";
 
 const getHeaders = () => {
   const token = import.meta.env.VITE_GITHUB_TOKEN;
@@ -22,19 +22,26 @@ const setCached = (key, data) => {
   }
 };
 
+const fetchGitHub = (path) => {
+  if (import.meta.env.PROD) {
+    return axios.get(`/api/github?path=${encodeURIComponent(path)}`);
+  }
+  return axios.get(`https://api.github.com${path}`, { headers: getHeaders() });
+};
+
 /**
  * Service to interact with GitHub API.
  * Implements the Provider interface logic.
  */
 export const GitHubProvider = {
-  name: 'github',
-  
+  name: "github",
+
   async getUser(username) {
     const cacheKey = `gh_user_${username.toLowerCase()}`;
     const cached = getCached(cacheKey);
     if (cached) return cached;
 
-    const res = await axios.get(`https://api.github.com/users/${username}`, { headers: getHeaders() });
+    const res = await fetchGitHub(`/users/${username}`);
     const data = {
       id: res.data.id,
       name: res.data.name || res.data.login,
@@ -44,7 +51,7 @@ export const GitHubProvider = {
       followers: res.data.followers,
       public_repos: res.data.public_repos,
       html_url: res.data.html_url,
-      platform: 'github'
+      platform: "github",
     };
     setCached(cacheKey, data);
     return data;
@@ -55,7 +62,7 @@ export const GitHubProvider = {
     const cached = getCached(cacheKey);
     if (cached) return cached;
 
-    const res = await axios.get(`https://api.github.com/users/${username}/repos?per_page=100&sort=updated`, { headers: getHeaders() });
+    const res = await fetchGitHub(`/users/${username}/repos?per_page=100&sort=updated`);
     const data = res.data.map(repo => ({
       id: repo.id,
       name: repo.name,
@@ -65,7 +72,7 @@ export const GitHubProvider = {
       topics: repo.topics || [],
       stargazers_count: repo.stargazers_count,
       forks_count: repo.forks_count,
-      html_url: repo.html_url
+      html_url: repo.html_url,
     }));
     setCached(cacheKey, data);
     return data;
@@ -76,22 +83,21 @@ export const GitHubProvider = {
     const cached = getCached(cacheKey);
     if (cached) return cached;
 
-    const topRepos = repositories.filter(r => !r.fork).slice(0, 8);
-    const headers = getHeaders();
+    const topRepos = repositories.filter((r) => !r.fork).slice(0, 8);
     const results = await Promise.allSettled(
       topRepos.map(repo =>
-        axios.get(`https://api.github.com/repos/${username}/${repo.name}/languages`, { headers })
+        fetchGitHub(`/repos/${username}/${repo.name}/languages`)
           .then(res => ({ name: repo.name, languages: res.data }))
       )
     );
 
     const langMap = {};
-    results.forEach(result => {
-      if (result.status === 'fulfilled') {
+    results.forEach((result) => {
+      if (result.status === "fulfilled") {
         langMap[result.value.name] = result.value.languages;
       }
     });
     setCached(cacheKey, langMap);
     return langMap;
-  }
+  },
 };
