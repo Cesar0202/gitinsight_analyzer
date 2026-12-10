@@ -86,6 +86,11 @@ body {
   }
 }
 
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
 @media print {
   .no-print {
     display: none !important;
@@ -110,7 +115,7 @@ body {
   main {
     height: auto !important;
     overflow: visible !important;
-    padding: 1cm !important;
+    padding: 0.3cm !important;
     margin: 0 !important;
     width: 100% !important;
     max-width: none !important;
@@ -124,25 +129,27 @@ body {
     margin: 0 !important;
   }
 
-  /* Force multi-page layout if content is long */
   .space-y-8 {
     display: block !important;
   }
 
   .space-y-8 > * + * {
-    margin-top: 1.5cm !important;
+    margin-top: 0.5cm !important;
+  }
+
+  .editorial-card, .rounded-3xl, .bg-white, .md\:col-span-12 {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .editorial-card, .rounded-3xl, .bg-white {
-    break-inside: avoid;
     box-shadow: none !important;
     border: 1px solid rgba(0, 0, 0, 0.1) !important;
-    page-break-inside: avoid;
   }
 
   /* Ajustes específicos para el gráfico y elementos que pueden cortarse */
   .h-\[280px\] {
-    height: 10cm !important;
+    height: 5.5cm !important;
     break-inside: avoid;
   }
 
