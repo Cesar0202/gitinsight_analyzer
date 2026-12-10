@@ -1,7 +1,6 @@
-import { useState } from 'react';
-import { getProvider } from '../api';
-import { AnalysisService } from '../services/AnalysisService';
-import { AIService } from '../services/AIService';
+import { useState } from "react";
+import { getProvider } from "../api";
+import { AnalysisService } from "../services/AnalysisService";
 
 /**
  * Custom hook to handle the state and logic of fetching a Git profile.
@@ -12,7 +11,7 @@ export const useGitProfile = () => {
   const [repos, setRepos] = useState([]);
   const [stats, setStats] = useState(null);
   const [error, setError] = useState(null);
-  const [platform, setPlatform] = useState('github');
+  const [platform, setPlatform] = useState("github");
 
   const analyzeProfile = async (input) => {
     if (!input.trim()) return;
@@ -26,45 +25,37 @@ export const useGitProfile = () => {
 
       const [user, repositories] = await Promise.all([
         provider.getUser(username),
-        provider.getRepositories(username)
+        provider.getRepositories(username),
       ]);
 
       let enrichedRepos = repositories;
       if (provider.getRepoLanguages) {
         const langMap = await provider.getRepoLanguages(username, repositories);
-        enrichedRepos = repositories.map(repo => ({
+        enrichedRepos = repositories.map((repo) => ({
           ...repo,
-          languages: langMap[repo.name] || null
+          languages: langMap[repo.name] || null,
         }));
       }
 
       // 1. Initial analysis (Fast, using heuristics)
-      const calculatedStats = AnalysisService.calculateStats(user, enrichedRepos);
-      
+      const calculatedStats = AnalysisService.calculateStats(
+        user,
+        enrichedRepos,
+      );
+
       setUserData(user);
       setRepos(enrichedRepos);
       setStats(calculatedStats);
-
-      // 2. AI Enrichment (Async, using Llama 3)
-      // We don't await this to avoid blocking the UI
-      AIService.getDeveloperInsights(user, calculatedStats, enrichedRepos)
-        .then(aiInsights => {
-          if (aiInsights) {
-            setStats(prev => ({
-              ...prev,
-              insights: aiInsights // Replace heuristic insights with AI ones
-            }));
-          }
-        });
-
     } catch (err) {
       console.error(err);
-      if (err.response?.status === 404 || err.message === '404') {
-        setError('Usuario no encontrado');
+      if (err.response?.status === 404 || err.message === "404") {
+        setError("Usuario no encontrado");
       } else if (err.response?.status === 403) {
-        setError('Límite de peticiones de GitHub alcanzado. Intenta en unos minutos.');
+        setError(
+          "Límite de peticiones de GitHub alcanzado. Intenta en unos minutos.",
+        );
       } else {
-        setError('Error al conectar con la API');
+        setError("Error al conectar con la API");
       }
     } finally {
       setLoading(false);
@@ -85,6 +76,6 @@ export const useGitProfile = () => {
     error,
     platform,
     analyzeProfile,
-    reset
+    reset,
   };
 };

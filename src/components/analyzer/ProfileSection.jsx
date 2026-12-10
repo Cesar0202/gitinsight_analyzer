@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Zap } from 'lucide-react';
 
 export const ProfileSection = ({ userData, stats, platform }) => {
   return (
@@ -43,29 +42,6 @@ export const ProfileSection = ({ userData, stats, platform }) => {
         <p className="text-[10px] text-white/40 leading-relaxed mt-3 max-w-[220px]">
           Calculado según repositorios activos, estrellas ({stats.totalStars}), forks ({stats.totalForks}) y diversidad de stack.
         </p>
-      </div>
-
-      {/* Sección de Síntesis Generada por IA */}
-      <div className="md:col-span-12 py-8 px-4">
-        <div className="flex items-center gap-3 mb-10 px-4">
-          <Zap className="w-5 h-5 text-editorial-black" fill="black" />
-          <h3 className="text-3xl font-black uppercase tracking-tightest text-editorial-black">Síntesis de IA</h3>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4">
-          {stats.insights.slice(0, 6).map((insight, i) => (
-            <motion.div 
-              key={i}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
-              className="border-l-3 border-editorial-black pl-6"
-            >
-              <p className="text-base font-semibold leading-relaxed text-editorial-gray tracking-tight">
-                {insight}
-              </p>
-            </motion.div>
-          ))}
-        </div>
       </div>
     </div>
   );

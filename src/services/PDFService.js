@@ -79,21 +79,6 @@ export const PDFService = {
     );
     y += 10;
 
-    // Síntesis de IA
-    if (stats.insights && stats.insights.length > 0) {
-      drawSectionTitle('Síntesis de IA');
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      doc.setTextColor(45, 45, 45);
-      stats.insights.slice(0, 6).forEach((insight) => {
-        const lines = doc.splitTextToSize(`• ${insight}`, contentWidth - 2);
-        checkPageBreak(lines.length * 4.8 + 2);
-        doc.text(lines, margin + 1, y);
-        y += lines.length * 4.8 + 2;
-      });
-      y += 4;
-    }
-
     // Arquitectura de Habilidades
     if (stats.radarData && stats.radarData.length > 0) {
       drawSectionTitle('Arquitectura de Habilidades');
