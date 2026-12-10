@@ -59,7 +59,13 @@ export const useGitProfile = () => {
 
     } catch (err) {
       console.error(err);
-      setError(err.message === '404' ? 'Usuario no encontrado' : 'Error al conectar con la API');
+      if (err.response?.status === 404 || err.message === '404') {
+        setError('Usuario no encontrado');
+      } else if (err.response?.status === 403) {
+        setError('Límite de peticiones de GitHub alcanzado. Intenta en unos minutos.');
+      } else {
+        setError('Error al conectar con la API');
+      }
     } finally {
       setLoading(false);
     }
