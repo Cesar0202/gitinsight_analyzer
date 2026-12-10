@@ -29,9 +29,29 @@ export const GitHubProvider = {
       name: repo.name,
       description: repo.description,
       language: repo.language,
+      fork: repo.fork,
+      topics: repo.topics || [],
       stargazers_count: repo.stargazers_count,
       forks_count: repo.forks_count,
       html_url: repo.html_url
     }));
+  },
+
+  async getRepoLanguages(username, repositories) {
+    const topRepos = repositories.filter(r => !r.fork).slice(0, 8);
+    const results = await Promise.allSettled(
+      topRepos.map(repo =>
+        axios.get(`https://api.github.com/repos/${username}/${repo.name}/languages`)
+          .then(res => ({ name: repo.name, languages: res.data }))
+      )
+    );
+
+    const langMap = {};
+    results.forEach(result => {
+      if (result.status === 'fulfilled') {
+        langMap[result.value.name] = result.value.languages;
+      }
+    });
+    return langMap;
   }
 };

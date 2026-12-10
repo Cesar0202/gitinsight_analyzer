@@ -83,6 +83,20 @@ export class AnalysisService {
       if (repo.language && !Object.keys(TECH_MAP).includes(repo.language.toLowerCase())) {
         techScores[repo.language] = (techScores[repo.language] || 0) + 1;
       }
+
+      // Incluir desglose completo de lenguajes del repositorio (bytes)
+      if (repo.languages) {
+        const totalBytes = Object.values(repo.languages).reduce((sum, b) => sum + b, 0);
+        if (totalBytes > 0) {
+          Object.entries(repo.languages).forEach(([lang, bytes]) => {
+            const share = bytes / totalBytes;
+            if (share >= 0.03) {
+              const normalized = TECH_MAP[lang.toLowerCase()] || lang;
+              techScores[normalized] = (techScores[normalized] || 0) + share * 2;
+            }
+          });
+        }
+      }
     });
 
     // Ordenar por relevancia y limitar a los mejores 25

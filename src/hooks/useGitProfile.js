@@ -29,16 +29,25 @@ export const useGitProfile = () => {
         provider.getRepositories(username)
       ]);
 
+      let enrichedRepos = repositories;
+      if (provider.getRepoLanguages) {
+        const langMap = await provider.getRepoLanguages(username, repositories);
+        enrichedRepos = repositories.map(repo => ({
+          ...repo,
+          languages: langMap[repo.name] || null
+        }));
+      }
+
       // 1. Initial analysis (Fast, using heuristics)
-      const calculatedStats = AnalysisService.calculateStats(user, repositories);
+      const calculatedStats = AnalysisService.calculateStats(user, enrichedRepos);
       
       setUserData(user);
-      setRepos(repositories);
+      setRepos(enrichedRepos);
       setStats(calculatedStats);
 
       // 2. AI Enrichment (Async, using Llama 3)
       // We don't await this to avoid blocking the UI
-      AIService.getDeveloperInsights(user, calculatedStats, repositories)
+      AIService.getDeveloperInsights(user, calculatedStats, enrichedRepos)
         .then(aiInsights => {
           if (aiInsights) {
             setStats(prev => ({
