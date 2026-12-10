@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useGitProfile } from './hooks/useGitProfile';
+import { PDFService } from './services/PDFService';
 import { Header } from './components/layout/Header';
 import { SearchHero } from './components/analyzer/SearchHero';
 import { ProfileSection } from './components/analyzer/ProfileSection';
@@ -36,14 +37,7 @@ const App = () => {
   };
 
   const handleExport = () => {
-    const originalTitle = document.title;
-    if (userData) {
-      document.title = `GitInsight - ${userData.name || userData.login}`;
-    }
-    window.print();
-    setTimeout(() => {
-      document.title = originalTitle;
-    }, 100);
+    PDFService.exportProfilePDF(userData, stats, repos, platform);
   };
 
   return (
