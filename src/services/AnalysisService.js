@@ -111,6 +111,23 @@ export class AnalysisService {
       { subject: 'Código Abierto', A: Math.min(100, (repositories.filter(r => !r.fork).length / Math.max(1, repositories.length)) * 100), fullMark: 100 },
     ];
 
-    return { activityScore, totalStars, totalForks, langData, radarData, insights: [] };
+    const topLang = langData[0]?.name || 'múltiples tecnologías';
+    const secondLang = langData[1]?.name;
+    const stackSummary = secondLang ? `${topLang} y ${secondLang}` : topLang;
+
+    const insights = [
+      `Stack principal centrado en ${stackSummary}, con ${langData.length} tecnologías detectadas en sus repositorios.`,
+      `Índice técnico de ${activityScore}/100 basado en actividad reciente, volumen de repositorios (${repos.length}) y alcance.`,
+      totalStars > 0
+        ? `Acumula ${totalStars} estrellas y ${totalForks} forks en sus proyectos públicos.`
+        : `Portafolio en etapa de crecimiento con ${repos.length} repositorios públicos activos.`,
+      `Nivel de consistencia y código abierto evaluado sobre ${repos.filter(r => !r.fork).length} proyectos propios.`,
+      repos[0]
+        ? `Proyecto destacado reciente: ${repos[0].name}${repos[0].language ? ` (${repos[0].language})` : ''}.`
+        : `Sin repositorios públicos destacados disponibles para analizar.`,
+      `Recomendación: añadir descripciones claras, READMEs detallados y documentación para potenciar el impacto.`
+    ];
+
+    return { activityScore, totalStars, totalForks, langData, radarData, insights };
   }
 }

@@ -76,8 +76,11 @@ export const MetricsSection = ({ stats, repos }) => {
                 <ExternalLink className="w-4 h-4 text-black opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
               <h4 className="text-2xl font-black tracking-tightest mb-3 leading-none text-editorial-black">{repo.name}</h4>
-              <p className="text-base text-editorial-gray font-medium leading-snug line-clamp-2 mb-8">{repo.description || 'Solución de software profesional.'}</p>
+              <p className="text-base text-editorial-gray font-medium leading-snug line-clamp-2 mb-8">
+                {repo.description || (repo.language ? `Repositorio desarrollado en ${repo.language}.` : 'Sin descripción disponible en el repositorio.')}
+              </p>
               <div className="flex items-center gap-5 text-[10px] font-black uppercase tracking-widest text-editorial-gray border-t border-black/[0.05] pt-6">
+                {repo.language && <span className="text-editorial-black">{repo.language}</span>}
                 <span>{repo.stargazers_count} Estrellas</span>
                 <span>{repo.forks_count} Forks</span>
               </div>
