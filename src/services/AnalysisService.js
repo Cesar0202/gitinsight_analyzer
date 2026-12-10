@@ -117,13 +117,13 @@ export class AnalysisService {
 
     const insights = [
       `Stack principal centrado en ${stackSummary}, con ${langData.length} tecnologías detectadas en sus repositorios.`,
-      `Índice técnico de ${activityScore}/100 basado en actividad reciente, volumen de repositorios (${repos.length}) y alcance.`,
+      `Índice técnico de ${activityScore}/100 basado en actividad reciente, volumen de repositorios (${repositories.length}) y alcance.`,
       totalStars > 0
         ? `Acumula ${totalStars} estrellas y ${totalForks} forks en sus proyectos públicos.`
-        : `Portafolio en etapa de crecimiento con ${repos.length} repositorios públicos activos.`,
-      `Nivel de consistencia y código abierto evaluado sobre ${repos.filter(r => !r.fork).length} proyectos propios.`,
-      repos[0]
-        ? `Proyecto destacado reciente: ${repos[0].name}${repos[0].language ? ` (${repos[0].language})` : ''}.`
+        : `Portafolio en etapa de crecimiento con ${repositories.length} repositorios públicos activos.`,
+      `Nivel de consistencia y código abierto evaluado sobre ${repositories.filter(r => !r.fork).length} proyectos propios.`,
+      repositories[0]
+        ? `Proyecto destacado reciente: ${repositories[0].name}${repositories[0].language ? ` (${repositories[0].language})` : ''}.`
         : `Sin repositorios públicos destacados disponibles para analizar.`,
       `Recomendación: añadir descripciones claras, READMEs detallados y documentación para potenciar el impacto.`
     ];
